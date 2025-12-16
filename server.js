@@ -53,7 +53,7 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
-// Get all users
+app.get('/api/users', async (req, res) => {
     try {
         const { excludeUserId } = req.query;
         const users = await userManager.getAllUsers(excludeUserId);
