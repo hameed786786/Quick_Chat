@@ -51,6 +51,38 @@ quickchat/
 
 ## Setup Instructions
 
+### Option 1: Deploy to Render (Recommended)
+
+1. **MongoDB Atlas Setup**
+   - Go to [MongoDB Atlas](https://www.mongodb.com/atlas)
+   - Create a free account or sign in
+   - Create a new cluster (free tier available)
+   - Create a database user with password
+   - Add `0.0.0.0/0` to the IP whitelist (to allow connections from anywhere)
+   - Get your connection string
+
+2. **Deploy to Render**
+   - Push your code to GitHub
+   - Go to [Render Dashboard](https://dashboard.render.com/)
+   - Click "New +" and select "Web Service"
+   - Connect your GitHub repository
+   - Configure the service:
+     - **Name**: quickchat (or your preferred name)
+     - **Environment**: Node
+     - **Build Command**: `npm install`
+     - **Start Command**: `npm start`
+     - **Instance Type**: Free
+   - Add Environment Variables:
+     - `MONGODB_URI`: Your MongoDB Atlas connection string
+     - `PORT`: Leave empty (Render sets this automatically)
+   - Click "Create Web Service"
+   - Wait for deployment to complete
+   - Your app will be live at `https://your-app-name.onrender.com`
+
+### Option 2: Local Development
+
+### Option 2: Local Development
+
 ### 1. MongoDB Atlas Setup
 
 1. Go to [MongoDB Atlas](https://www.mongodb.com/atlas)
@@ -62,7 +94,7 @@ quickchat/
 
 ### 2. Configure Environment
 
-Edit the `.env` file with your MongoDB connection string:
+Create a `.env` file in the root directory with your MongoDB connection string:
 
 ```env
 MONGODB_URI=mongodb+srv://your-username:your-password@cluster0.xxxxx.mongodb.net/quickchat?retryWrites=true&w=majority
@@ -90,11 +122,24 @@ npm run dev
 ### 5. Test the Application
 
 1. Open http://localhost:3000 in your browser
-2. Enter a username and display name to login
-3. Open another browser tab (or incognito window)
-4. Login with a different username
-5. Click the "New Chat" icon to start a conversation
-6. Select the other user and start messaging!
+2. Register a new account with username, email, and password
+3. Login with your credentials
+4. Open another browser tab (or incognito window)
+5. Register and login with a different account
+6. Click the "New Chat" icon to start a conversation
+7. Select the other user and start messaging!
+
+## Deployment Notes
+
+### Render Deployment
+- Render automatically sets the `PORT` environment variable
+- Make sure to set `MONGODB_URI` in Render's environment variables
+- The free tier may experience cold starts (app sleeps after inactivity)
+- WebSocket connections work out of the box on Render
+
+### Environment Variables Required
+- `MONGODB_URI`: Your MongoDB Atlas connection string (required)
+- `PORT`: Server port (automatically set by Render, defaults to 3000 locally)
 
 ## Real-time Features Demo
 
